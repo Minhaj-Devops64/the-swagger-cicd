@@ -1,23 +1,75 @@
-version: '3.8'
 
 services:
   postgres:
-    image: postgres:16-alpine
-    container_name: the_swagger_db
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    image: swagger-db:latest
+    container_name: the-swagger-db
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: the_swagger_dev
-    ports:
-      - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - swagger-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: swagger-api:latest
+    container_name: the-swagger-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/the_swagger_dev?schema=public
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: 7d
+      PORT: 4200
+      NODE_ENV: production
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "4200:4200"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:4200/api/docs || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks:
+      - swagger-network
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: swagger-web:latest
+    container_name: the-swagger-web
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://the-swagger-api:4200
+    ports:
+      - "4000:4000"
+    depends_on:
+      - api
+    networks:
+      - swagger-network
 
 volumes:
   postgres_data:
+
+networks:
+  swagger-network:
+    driver: bridge
+

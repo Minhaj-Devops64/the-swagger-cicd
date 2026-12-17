@@ -14,6 +14,7 @@ async function bootstrap() {
 
   // Global prefix
   app.setGlobalPrefix('api/v1');
+  app.getHttpAdapter().get('/api/v1/health', (req, res) => res.status(200).send('ok'));
 
   // CORS
   app.enableCors({
