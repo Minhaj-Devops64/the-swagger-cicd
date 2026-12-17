@@ -13,7 +13,7 @@ env:
   AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: the-swagger-api
   ECS_CLUSTER: the-swagger-cluster
-  ECS_SERVICE: the-swagger-api-service
+  ECS_SERVICE: ECS_SERVICE: the-swagger-api-service-79c3y9uy
   CONTAINER_NAME: the-swagger-api
 
 jobs:
