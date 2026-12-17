@@ -25,19 +25,19 @@
       "secrets": [
         {
           "name": "DATABASE_URL",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/database-url-XXXXXX"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/database-url-BNkI85"
         },
         {
           "name": "JWT_SECRET",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/jwt-secret-XXXXXX"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/jwt-secret-kPOHPQ"
         },
         {
           "name": "COOKIE_SECRET",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/cookie-secret-XXXXXX"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/cookie-secret-O8ITRH"
         },
         {
           "name": "CORS_ORIGIN",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/cors-origin-XXXXXX"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/cors-origin-Qt4z4K"
         }
       ],
       "logConfiguration": {
